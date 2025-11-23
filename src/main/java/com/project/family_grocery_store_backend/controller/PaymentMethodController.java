@@ -2,6 +2,7 @@ package com.project.family_grocery_store_backend.controller;
 
 import com.project.family_grocery_store_backend.model.PaymentMethod;
 import com.project.family_grocery_store_backend.service.PaymentMethodService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,7 +24,7 @@ public class PaymentMethodController {
     }
 
     @PostMapping
-    public PaymentMethod save(@RequestBody PaymentMethod paymentMethod) {
+    public PaymentMethod save(@Valid @RequestBody PaymentMethod paymentMethod) {
         return service.save(paymentMethod);
     }
 

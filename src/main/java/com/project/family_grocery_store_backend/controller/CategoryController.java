@@ -2,6 +2,7 @@ package com.project.family_grocery_store_backend.controller;
 
 import com.project.family_grocery_store_backend.model.Category;
 import com.project.family_grocery_store_backend.service.CategoryService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,7 +24,7 @@ public class CategoryController {
     }
 
     @PostMapping
-    public Category save(@RequestBody Category category) {
+    public Category save(@Valid @RequestBody Category category) {
         return service.save(category);
     }
 

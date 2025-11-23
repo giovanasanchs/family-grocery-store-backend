@@ -2,6 +2,7 @@ package com.project.family_grocery_store_backend.controller;
 
 import com.project.family_grocery_store_backend.dto.ProductDTO;
 import com.project.family_grocery_store_backend.service.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,7 +24,7 @@ public class ProductController {
     }
 
     @PostMapping
-    public ProductDTO save(@RequestBody ProductDTO dto) {
+    public ProductDTO save(@Valid @RequestBody ProductDTO dto) {
         return service.save(dto);
     }
 
