@@ -2,76 +2,79 @@ package com.project.family_grocery_store_backend.dto;
 
 import com.project.family_grocery_store_backend.model.Category;
 import com.project.family_grocery_store_backend.model.Product;
+import jakarta.validation.constraints.*;
+import lombok.*;
 
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class ProductDTO {
 
     private Long id;
+
+    @NotBlank(message = "Product name is required")
     private String name;
+
+    @NotBlank(message = "Barcode is required")
+    @Size(min = 8, max = 13, message = "Barcode must be between 8 and 13 characters")
     private String barcode;
+
+    @NotNull(message = "Purchase price is required")
+    @Positive(message = "Purchase price must be positive")
     private Double purchasePrice;
+
+    @NotNull(message = "Sale price is required")
+    @Positive(message = "Sale price must be positive")
     private Double salePrice;
+
+    @NotNull(message = "Stock quantity is required")
+    @PositiveOrZero(message = "Stock cannot be negative")
     private Integer stockQuantity;
+
+    @NotNull(message = "Category ID is required")
     private Long categoryId;
+
     private String categoryName;
 
+    private Double profit;
 
-    public Long getId() { return id; }
+    private Double totalValueInStock;
 
-    public void setId(Long id) { this.id = id; }
-
-    public String getName() { return name; }
-
-    public void setName(String name) { this.name = name; }
-
-    public String getBarcode() { return barcode; }
-
-    public void setBarcode(String barcode) { this.barcode = barcode; }
-
-    public Double getPurchasePrice() { return purchasePrice; }
-
-    public void setPurchasePrice(Double purchasePrice) {
-        this.purchasePrice = purchasePrice;
-    }
-
-    public Double getSalePrice() { return salePrice; }
-
-    public void setSalePrice(Double salePrice) { this.salePrice = salePrice; }
-
-    public Integer getStockQuantity() { return stockQuantity; }
-
-    public void setStockQuantity(Integer stockQuantity) { this.stockQuantity = stockQuantity; }
-
-    public Long getCategoryId() { return categoryId; }
-
-    public void setCategoryId(Long categoryId) { this.categoryId = categoryId; }
-
-    public String getCategoryName() { return categoryName; }
-
-    public void setCategoryName(String categoryName) { this.categoryName = categoryName; }
-
-
-    public Product toEntity(Category category) {
-        return new Product(
-                this.name,
-                this.barcode,
-                this.purchasePrice,
-                this.salePrice,
-                this.stockQuantity,
-                category
-        );
-    }
+    private String registeredBy;
 
     public static ProductDTO fromEntity(Product product) {
         ProductDTO dto = new ProductDTO();
-        dto.setId(product.getId());
-        dto.setName(product.getName());
-        dto.setBarcode(product.getBarcode());
-        dto.setPurchasePrice(product.getPurchasePrice());
-        dto.setSalePrice(product.getSalePrice());
-        dto.setStockQuantity(product.getStockQuantity());
-        dto.setCategoryId(product.getCategory().getId());
-        dto.setCategoryName(product.getCategory().getName());
+        dto.id = product.getId();
+        dto.name = product.getName();
+        dto.barcode = product.getBarcode();
+        dto.purchasePrice = product.getPurchasePrice();
+        dto.salePrice = product.getSalePrice();
+        dto.profit = product.getProfit();
+        dto.stockQuantity = product.getStockQuantity();
+        dto.totalValueInStock = product.getTotalValueInStock();
+        dto.registeredBy = product.getRegisteredBy();
+
+        if (product.getCategory() != null) {
+            dto.categoryId = product.getCategory().getId();
+            dto.categoryName = product.getCategory().getName();
+        }
         return dto;
     }
 
+    public Product toEntity(Category category) {
+        Product product = new Product();
+
+        product.setId(id);
+        product.setName(name);
+        product.setBarcode(barcode);
+        product.setPurchasePrice(purchasePrice);
+        product.setSalePrice(salePrice);
+        product.setProfit(profit);
+        product.setStockQuantity(stockQuantity);
+        product.setRegisteredBy(registeredBy);
+        product.setCategory(category);
+
+        return product;
+    }
 }
